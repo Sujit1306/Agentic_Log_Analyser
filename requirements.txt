@@ -1,0 +1,9 @@
+ipykernel
+pydantic
+langchain
+langchain-community
+python-dotenv
+langchain-groq 
+streamlit
+fastapi
+langgraph

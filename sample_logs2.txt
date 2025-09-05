@@ -1,0 +1,92 @@
+[2025-08-30 10:15:21,112] DEBUG - [main] BulkOpsClient.main(): Execution begin.
+
+[2025-08-30 10:15:21,112] DEBUG - [main] BulkOpsClient.main(): List of all 
+configurations loaded: {numofthreads=2, impstatchkinterval=20, maxloginattempts=3, 
+manifestfiledir=.\Manifest\, sessionkeepchkinterval=200, routingurl=https://
+sso.demoapp.com, hosturl=http://demo-node.us.oracle.com, testmode=release, 
+maxthreadfailure=2, logintimeoutms=120000, csvblocksize=500, maxsoapsize=10240}
+
+[2025-08-30 10:15:21,128] DEBUG - [main] BulkOpsClient.main(): List of all options 
+loaded: {password=*********, clientloglevel=info, waitforcompletion=True, 
+datetimeformat=iso, importloglevel=debug, datafilepath=.\\data\\customers.csv, 
+operation=insert, help=False, mapfilepath=.\\data\\customers.map, 
+clientlogfiledir=logs, recordtype=customer, duplicatecheckoption=externalid, 
+username=demo_user/demo123, csvdelimiter=,}
+
+[2025-08-30 10:15:21,128]  INFO - [main] Attempting to log in...
+
+[2025-08-30 10:15:22,002] ERROR - [main] Login attempt failed for user demo_user. 
+Reason: Invalid credentials.
+
+[2025-08-30 10:15:23,128]  INFO - [main] Retrying login (2 of 3 attempts)...
+
+[2025-08-30 10:15:23,512]  INFO - [main] Successfully logged in as: demo_user/demo123
+
+[2025-08-30 10:15:23,512] DEBUG - [main] BulkOpsClient.doImport(): Execution begin.
+
+[2025-08-30 10:15:23,512]  INFO - [main] Validating Import request...
+
+[2025-08-30 10:15:23,528] DEBUG - [main] FieldMappingManager.parseMappings(): 
+Execution begin.
+
+[2025-08-30 10:15:23,543] WARNING - [main] FieldMappingManager.parseMappings(): 
+Unknown field mapping encountered: "cust_phone_alt". Ignoring this field.
+
+[2025-08-30 10:15:23,559] DEBUG - [main] FieldMappingManager.parseMappings(): 
+Execution complete.
+
+[2025-08-30 10:15:24,002] DEBUG - [Thread-1] ODWSSessionKeeperThread.Run(): 
+Submitting BulkOpImportGetRequestDetail WS call
+
+[2025-08-30 10:15:24,002]  INFO - [main] A SOAP request was sent to the server to 
+create the import request.
+
+[2025-08-30 10:15:24,500] DEBUG - [Thread-1] 
+SOAPImpRequestManager.sendImportGetRequestDetail(): SOAP request failed with 
+timeout after 5s
+
+[2025-08-30 10:15:24,500] ERROR - [Thread-1] NetworkError: Unable to reach 
+endpoint https://sso.demoapp.com. Retrying in 2 seconds.
+
+[2025-08-30 10:15:26,503] DEBUG - [Thread-1] 
+SOAPImpRequestManager.sendImportGetRequestDetail(): SOAP request sent successfully 
+and a response was received
+
+[2025-08-30 10:15:27,001]  INFO - [main] Import validation PASSED.
+
+[2025-08-30 10:15:27,001] DEBUG - [main] BulkOpsClient.submitImportRequest(): 
+Execution begin.
+
+[2025-08-30 10:15:27,001]  INFO - [main] Submitting Import request with Request Id: 
+9XY2-ZZL11...
+
+[2025-08-30 10:15:27,517] DEBUG - [Thread-2] CSVDataSenderThread.run(): Thread 0 
+submitting CSV Data Segment: 1 of 2
+
+[2025-08-30 10:15:28,003] ERROR - [Thread-2] CSVDataSenderThread.run(): Failed to 
+submit CSV Data Segment: 1 of 2. Reason: File read error (corrupted line 57).
+
+[2025-08-30 10:15:29,220] DEBUG - [Thread-2] Retrying CSV Data Segment: 1 of 2
+
+[2025-08-30 10:15:30,128]  INFO - [Thread-2] Segment 1 submitted successfully on retry.
+
+[2025-08-30 10:15:31,112] DEBUG - [Thread-3] CSVDataSenderThread.run(): Thread 1 
+submitting CSV Data Segment: 2 of 2
+
+[2025-08-30 10:15:32,445]  INFO - [Thread-3] Segment 2 submitted successfully.
+
+[2025-08-30 10:15:34,200]  INFO - [main] Import Request Submission Status: 100.00%
+
+[2025-08-30 10:15:34,200] WARNING - [main] Validation check detected 3 skipped 
+records due to missing mandatory fields: "email", "customer_id".
+
+[2025-08-30 10:15:35,112]  INFO - [main] Import submission completed with warnings.
+
+[2025-08-30 10:15:35,128] DEBUG - [main] BulkOpsClient.submitImportRequest(): 
+Execution complete.
+
+[2025-08-30 10:15:35,200]  INFO - [main] Attempting to log out...
+
+[2025-08-30 10:15:36,002]  INFO - [main] demo_user/demo123 is now logged out.
+
+[2025-08-30 10:15:36,002] DEBUG - [main] BulkOpsClient.main(): Execution complete.
